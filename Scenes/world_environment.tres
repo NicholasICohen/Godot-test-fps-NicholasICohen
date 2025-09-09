@@ -1,0 +1,27 @@
+[gd_resource type="Environment" load_steps=4 format=3 uid="uid://qvx4aq84jmqv"]
+
+[ext_resource type="Texture2D" uid="uid://btgxw8crj1u2l" path="res://assets/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="1_apl6o"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_cxn1s"]
+panorama = ExtResource("1_apl6o")
+
+[sub_resource type="Sky" id="Sky_5rt2b"]
+sky_material = SubResource("PanoramaSkyMaterial_cxn1s")
+
+[resource]
+background_mode = 2
+background_energy_multiplier = 0.75
+sky = SubResource("Sky_5rt2b")
+ambient_light_source = 3
+ambient_light_color = Color(0.884314, 3.20069e-06, 1.15514e-06, 1)
+ambient_light_energy = 0.0
+reflected_light_source = 2
+tonemap_mode = 2
+ssr_max_steps = 16
+ssao_enabled = true
+ssil_radius = 5.9
+ssil_intensity = 168.05
+glow_enabled = true
+fog_sun_scatter = 0.77
+fog_aerial_perspective = 0.095
+fog_sky_affect = 0.33

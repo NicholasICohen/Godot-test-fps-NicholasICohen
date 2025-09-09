@@ -1,0 +1,77 @@
+[gd_scene load_steps=9 format=3 uid="uid://ctn8f3tycaotb"]
+
+[ext_resource type="Script" path="res://Scripts/Character/Character3d.cs" id="1_cjfma"]
+[ext_resource type="Texture2D" uid="uid://r6sysh3c7s5l" path="res://icon.svg" id="2_bi3vh"]
+[ext_resource type="PackedScene" uid="uid://cxnj1rb35vusa" path="res://Scenes/item.tscn" id="3_4ft2x"]
+[ext_resource type="Environment" uid="uid://qvx4aq84jmqv" path="res://Scenes/world_environment.tres" id="3_qmxo0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gl6el"]
+albedo_texture = ExtResource("2_bi3vh")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ibdfs"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_to3ot"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g7dta"]
+auto_exposure_enabled = true
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_cjfma")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_gl6el")
+mesh = SubResource("CapsuleMesh_ibdfs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_to3ot")
+
+[node name="CamPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="PlayerCamera" type="Camera3D" parent="CamPivot"]
+environment = ExtResource("3_qmxo0")
+attributes = SubResource("CameraAttributesPractical_g7dta")
+current = true
+fov = 90.0
+
+[node name="VelLabel" type="Label3D" parent="CamPivot/PlayerCamera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.310191, 0.264145, -0.353985)
+pixel_size = 0.001
+text = "error
+"
+font_size = 25
+outline_size = 2
+
+[node name="RayCastLeft" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, 0)
+target_position = Vector3(-0.3, 0, 0)
+collision_mask = 2
+
+[node name="RayCastRight" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0)
+target_position = Vector3(0.3, 0, 0)
+collision_mask = 2
+
+[node name="RayCastFrontD" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.45)
+target_position = Vector3(0, -1.5, -0.3)
+collision_mask = 3
+
+[node name="RayCastFrontU" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.45)
+target_position = Vector3(0, 0.5, -0.3)
+collision_mask = 3
+
+[node name="HandPivotNode" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.397022, 1, -0.513457)
+
+[node name="Item" parent="HandPivotNode" instance=ExtResource("3_4ft2x")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="HolsterNode" type="Node3D" parent="."]
+transform = Transform3D(0.996657, -0.0756971, 0.030725, 4.05022e-08, 0.376095, 0.926581, -0.081695, -0.923484, 0.374838, 0.550996, 0.76005, 0.00996158)

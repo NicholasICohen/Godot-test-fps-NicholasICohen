@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://xtymq5fovq53"]
+
+[node name="hud" type="CanvasLayer"]
+layer = 2
+
+[node name="Label" type="Label" parent="."]
+offset_right = 518.0
+offset_bottom = 319.0
+text = "Test
+"
